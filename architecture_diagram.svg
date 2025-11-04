@@ -1,0 +1,169 @@
+<svg viewBox="0 0 800 1200" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="800" height="1200" fill="#f8f9fa"/>
+  
+  <!-- 标题 -->
+  <text x="400" y="40" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">
+    CNN + Transformer 混合架构
+  </text>
+  
+  <!-- 输入图像 -->
+  <g transform="translate(300, 80)">
+    <rect x="0" y="0" width="200" height="60" rx="10" fill="#667eea" stroke="#5a67d8" stroke-width="2"/>
+    <text x="100" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">输入: MRI图像</text>
+    <text x="100" y="45" font-size="12" text-anchor="middle" fill="white">[B, 3, 224, 224]</text>
+  </g>
+  
+  <!-- 箭头 -->
+  <path d="M 400 140 L 400 170" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- CNN Block 1 -->
+  <g transform="translate(250, 180)">
+    <rect x="0" y="0" width="300" height="80" rx="10" fill="#f093fb" stroke="#e879f9" stroke-width="2"/>
+    <text x="150" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">CNN Block 1</text>
+    <text x="150" y="45" font-size="11" text-anchor="middle" fill="white">Conv(3→64) + BN + ReLU</text>
+    <text x="150" y="60" font-size="11" text-anchor="middle" fill="white">输出: [B, 64, 56, 56]</text>
+  </g>
+  
+  <!-- 特征图示例 -->
+  <g transform="translate(580, 190)">
+    <rect x="0" y="0" width="60" height="60" fill="#fce4ec" stroke="#f8bbd0"/>
+    <rect x="5" y="5" width="50" height="50" fill="#f8bbd0" stroke="#f48fb1"/>
+    <rect x="10" y="10" width="40" height="40" fill="#f48fb1" stroke="#f06292"/>
+    <text x="30" y="75" font-size="10" text-anchor="middle" fill="#666">64通道</text>
+  </g>
+  
+  <path d="M 400 260 L 400 290" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- CNN Block 2 -->
+  <g transform="translate(250, 300)">
+    <rect x="0" y="0" width="300" height="80" rx="10" fill="#f093fb" stroke="#e879f9" stroke-width="2"/>
+    <text x="150" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">CNN Block 2</text>
+    <text x="150" y="45" font-size="11" text-anchor="middle" fill="white">Conv(64→128) + MaxPool</text>
+    <text x="150" y="60" font-size="11" text-anchor="middle" fill="white">输出: [B, 128, 28, 28]</text>
+  </g>
+  
+  <g transform="translate(580, 310)">
+    <rect x="0" y="0" width="40" height="40" fill="#fce4ec" stroke="#f8bbd0"/>
+    <rect x="5" y="5" width="30" height="30" fill="#f8bbd0" stroke="#f48fb1"/>
+    <text x="20" y="55" font-size="10" text-anchor="middle" fill="#666">128通道</text>
+  </g>
+  
+  <path d="M 400 380 L 400 410" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- CNN Block 3 -->
+  <g transform="translate(250, 420)">
+    <rect x="0" y="0" width="300" height="80" rx="10" fill="#f093fb" stroke="#e879f9" stroke-width="2"/>
+    <text x="150" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">CNN Block 3</text>
+    <text x="150" y="45" font-size="11" text-anchor="middle" fill="white">Conv(128→256) + AdaptivePool</text>
+    <text x="150" y="60" font-size="11" text-anchor="middle" fill="white">输出: [B, 256, 7, 7]</text>
+  </g>
+  
+  <g transform="translate(580, 430)">
+    <rect x="0" y="0" width="25" height="25" fill="#fce4ec" stroke="#f8bbd0"/>
+    <text x="12" y="40" font-size="10" text-anchor="middle" fill="#666">7×7</text>
+  </g>
+  
+  <path d="M 400 500 L 400 530" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- 特征重塑 -->
+  <g transform="translate(200, 540)">
+    <rect x="0" y="0" width="400" height="100" rx="10" fill="#81c784" stroke="#66bb6a" stroke-width="2"/>
+    <text x="200" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">特征重塑与投影</text>
+    <text x="200" y="45" font-size="11" text-anchor="middle" fill="white">1. Flatten: [B, 256, 7, 7] → [B, 49, 256]</text>
+    <text x="200" y="60" font-size="11" text-anchor="middle" fill="white">2. Linear投影: [B, 49, 256] → [B, 49, embed_dim]</text>
+    <text x="200" y="75" font-size="11" text-anchor="middle" fill="white">3. 添加CLS Token: [B, 50, embed_dim]</text>
+    <text x="200" y="90" font-size="11" text-anchor="middle" fill="white">4. 添加位置编码</text>
+  </g>
+  
+  <path d="M 400 640 L 400 670" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- Transformer -->
+  <g transform="translate(200, 680)">
+    <rect x="0" y="0" width="400" height="120" rx="10" fill="#4fc3f7" stroke="#29b6f6" stroke-width="2"/>
+    <text x="200" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">Transformer Encoder (×4)</text>
+    
+    <!-- Multi-head Attention -->
+    <rect x="20" y="40" width="170" height="30" rx="5" fill="#29b6f6"/>
+    <text x="105" y="58" font-size="11" text-anchor="middle" fill="white">Multi-Head Attention</text>
+    
+    <!-- MLP -->
+    <rect x="210" y="40" width="170" height="30" rx="5" fill="#29b6f6"/>
+    <text x="295" y="58" font-size="11" text-anchor="middle" fill="white">Feed Forward MLP</text>
+    
+    <text x="200" y="90" font-size="11" text-anchor="middle" fill="white">输出: [B, 50, embed_dim]</text>
+  </g>
+  
+  <!-- Attention可视化 -->
+  <g transform="translate(50, 700)">
+    <text x="0" y="0" font-size="10" fill="#666">注意力矩阵</text>
+    <rect x="0" y="5" width="40" height="40" fill="#e3f2fd"/>
+    <line x1="0" y1="5" x2="40" y2="45" stroke="#2196f3" stroke-width="1"/>
+    <line x1="0" y1="25" x2="40" y2="25" stroke="#2196f3" stroke-width="1"/>
+    <line x1="20" y1="5" x2="20" y2="45" stroke="#2196f3" stroke-width="1"/>
+  </g>
+  
+  <path d="M 400 800 L 400 830" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- 分类头 -->
+  <g transform="translate(250, 840)">
+    <rect x="0" y="0" width="300" height="100" rx="10" fill="#66bb6a" stroke="#4caf50" stroke-width="2"/>
+    <text x="150" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">分类头</text>
+    <text x="150" y="45" font-size="11" text-anchor="middle" fill="white">1. 提取CLS Token</text>
+    <text x="150" y="60" font-size="11" text-anchor="middle" fill="white">2. Linear(embed_dim→128)</text>
+    <text x="150" y="75" font-size="11" text-anchor="middle" fill="white">3. ReLU + Dropout(0.5)</text>
+    <text x="150" y="90" font-size="11" text-anchor="middle" fill="white">4. Linear(128→4)</text>
+  </g>
+  
+  <path d="M 400 940 L 400 970" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+  
+  <!-- 输出 -->
+  <g transform="translate(250, 980)">
+    <rect x="0" y="0" width="300" height="80" rx="10" fill="#ffa726" stroke="#ff9800" stroke-width="2"/>
+    <text x="150" y="25" font-size="14" text-anchor="middle" fill="white" font-weight="bold">输出层</text>
+    <text x="150" y="45" font-size="11" text-anchor="middle" fill="white">4个类别的概率分布</text>
+    <text x="150" y="60" font-size="11" text-anchor="middle" fill="white">[胶质瘤, 脑膜瘤, 无肿瘤, 垂体瘤]</text>
+  </g>
+  
+  <!-- 输出示例 -->
+  <g transform="translate(300, 1080)">
+    <rect x="0" y="0" width="50" height="80" fill="#ffecb3" stroke="#ffc107"/>
+    <text x="25" y="20" font-size="10" text-anchor="middle" fill="#333">0.92</text>
+    <text x="25" y="70" font-size="9" text-anchor="middle" fill="#666">胶质瘤</text>
+    
+    <rect x="60" y="0" width="50" height="30" fill="#ffecb3" stroke="#ffc107"/>
+    <text x="85" y="20" font-size="10" text-anchor="middle" fill="#333">0.05</text>
+    <text x="85" y="70" font-size="9" text-anchor="middle" fill="#666">脑膜瘤</text>
+    
+    <rect x="120" y="0" width="50" height="15" fill="#ffecb3" stroke="#ffc107"/>
+    <text x="145" y="20" font-size="10" text-anchor="middle" fill="#333">0.02</text>
+    <text x="145" y="70" font-size="9" text-anchor="middle" fill="#666">无肿瘤</text>
+    
+    <rect x="180" y="0" width="50" height="10" fill="#ffecb3" stroke="#ffc107"/>
+    <text x="205" y="20" font-size="10" text-anchor="middle" fill="#333">0.01</text>
+    <text x="205" y="70" font-size="9" text-anchor="middle" fill="#666">垂体瘤</text>
+  </g>
+  
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- 侧边说明 -->
+  <g transform="translate(20, 200)">
+    <text x="0" y="0" font-size="12" font-weight="bold" fill="#333">层级功能</text>
+    <text x="0" y="20" font-size="10" fill="#666">低级特征</text>
+    <text x="0" y="35" font-size="9" fill="#888">边缘、纹理</text>
+    
+    <text x="0" y="140" font-size="10" fill="#666">中级特征</text>
+    <text x="0" y="155" font-size="9" fill="#888">形状、轮廓</text>
+    
+    <text x="0" y="260" font-size="10" fill="#666">高级特征</text>
+    <text x="0" y="275" font-size="9" fill="#888">语义信息</text>
+    
+    <text x="0" y="500" font-size="10" fill="#666">全局建模</text>
+    <text x="0" y="515" font-size="9" fill="#888">长距离依赖</text>
+  </g>
+</svg>

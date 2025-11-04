@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# PyCharm
+.idea/
+
+# Data (不上传数据集)
+data/
+dataset/
+datasets/
+*.jpg
+*.jpeg
+*.png
+*.npy
+*.npz
+*.h5
+
+# Models (不上传大模型文件)
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pkl
+models/
+checkpoints/
+
+# Logs
+logs/
+*.log
+runs/
+
+# Results
+results/
+output/
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
