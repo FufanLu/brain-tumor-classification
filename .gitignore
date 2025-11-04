@@ -11,34 +11,24 @@ ENV/
 # PyCharm
 .idea/
 
-# Data (不上传数据集)
+# Data - 不上传大数据集
 data/
-dataset/
-datasets/
 *.jpg
 *.jpeg
 *.png
 *.npy
 *.npz
-*.h5
 
-# Models (不上传大模型文件)
+# Models - 不上传大模型文件
 *.pth
 *.pt
 *.onnx
 *.h5
-*.pkl
-models/
-checkpoints/
+results/
 
-# Logs
+# Logs and outputs
 logs/
 *.log
-runs/
-
-# Results
-results/
-output/
 
 # Jupyter
 .ipynb_checkpoints
@@ -47,3 +37,9 @@ output/
 # OS
 .DS_Store
 Thumbs.db
+
+# Generated images
+training_curves_detailed.png
+confusion_matrix_detailed.png
+performance_metrics.png
+model_architecture.png
